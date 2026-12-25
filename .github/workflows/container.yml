@@ -1,0 +1,17 @@
+name: container
+on:
+  workflow_dispatch:
+
+# GitHub discovers manual workflows on the default branch.
+# The selected branch or tag supplies the runnable workflow.
+permissions: {}
+
+jobs:
+  select-ref:
+    name: Select cyxc or a cyxc-v release tag
+    if: github.ref == 'refs/heads/cyxc' || github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo 'Select cyxc or a cyxc-v tag for fork image builds.' >&2
+          exit 1

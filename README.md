@@ -1,6 +1,6 @@
 # TUNA 镜像站主页
 
-[![docker-images](https://github.com/tuna/mirror-web/actions/workflows/docker-images.yml/badge.svg)](https://github.com/tuna/mirror-web/actions/workflows/docker-images.yml)
+[![container](https://github.com/cyxc1124/mirror-web/actions/workflows/container.yml/badge.svg?branch=cyxc)](https://github.com/cyxc1124/mirror-web/actions/workflows/container.yml)
 
 注意：如果使用本项目搭建开源镜像站，**必须**：
 
@@ -62,7 +62,7 @@ docker build --build-arg SITE_CONFIG=container/site-production.yml \
 
 完整说明见 [容器部署文档](container/README.md)。`Dockerfile.build` 仍保留为原有独立构建环境，GHCR 发布工作流与 Helm 部署使用新 Dockerfile 的 `web` 目标。
 
-fork 发行版使用独立的 `cyxc-vMAJOR.MINOR.PATCH` 标签，避免与上游标签重名。当前发行标识为 `cyxc-v0.2.1`，镜像保留同名 tag；web chart 的版本为 `0.2.1`，`appVersion` 为 `cyxc-v0.2.1`，拉取策略为 `IfNotPresent`。镜像构建成功后，工作流会创建对应的 GitHub Release。
+fork 在 `cyxc` 分支构建 `linux/amd64` 镜像。正式版本仅发布到 GHCR，使用从 `cyxc` 提交创建的 `cyxc-vMAJOR.MINOR.PATCH` 标签。当前镜像标签为 `cyxc-v0.2.1`，对应 web chart 版本 `0.2.1` 和 `appVersion` `cyxc-v0.2.1`，拉取策略为 `IfNotPresent`。
 
 ### 编译流程
 
